@@ -111,6 +111,11 @@ THEMES are one or more symbols of themes."
           :value-type (plist :keys ( :light (repeat 'symbol)
                                      :dark (repeat 'symbol)))))
 
+(defcustom gnome-accent-theme-switcher-report-theme t
+  "When non-nil, print a message about which theme is loaded.
+Themes are defined in the user option `gnome-accent-theme-switcher-collection'."
+  :type 'boolean)
+
 (defun gnome-accent-theme-switcher--get-gsettings (key)
   "Return KEY of gsettings org.gnome.desktop.interface namespace."
   (unless (executable-find "gsettings")
@@ -161,7 +166,8 @@ Disable all other themes before loading the new one."
          (theme (seq-random-elt minus-current)))
     (mapc #'disable-theme custom-enabled-themes)
     (load-theme theme :no-confirm)
-    (message "From accent `%s' loaded `%s' among `%S'" accent theme themes)))
+    (when gnome-accent-theme-switcher-report-theme
+      (message "From accent `%s' loaded `%s' among `%S'" accent theme themes))))
 
 ;;;###autoload
 (defun gnome-accent-theme-switcher-load-random-from-current-set ()
