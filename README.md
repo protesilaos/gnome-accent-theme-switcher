@@ -7,8 +7,8 @@ VIDEO DEMO: <https://protesilaos.com/codelog/2026-02-13-emacs-gnome-accent-theme
 This is a small package that provides the minor mode
 `gnome-accent-theme-switcher-mode`. Once enabled, this mode receives
 input from the GNOME desktop environment to update the Emacs theme
-based on the user's choice of accent color and light/dark mode. Those
-are settings provided by the GNOME desktop environment.
+based on the user's choice of accent color and/or light/dark mode.
+Those are settings provided by the GNOME desktop environment.
 
 The user option `gnome-accent-theme-switcher-collection` defines
 the list of themes that are used for each accent color, grouped by
@@ -20,6 +20,10 @@ The command `gnome-accent-theme-switcher-toggle-mode` toggles the
 GNOME light/dark preference from inside Emacs. While the command
 `gnome-accent-theme-switcher-change-accent` prompts for an accent
 color and changes it accordingly.
+
+The command `gnome-accent-theme-switcher-load-random-from-current-set`
+loads a theme from the set that matches the current accent colour and
+light/dark preference.
 
 ```elisp
 (use-package gnome-accent-theme-switcher
@@ -33,5 +37,10 @@ color and changes it accordingly.
    ("C-<f5>" . gnome-accent-theme-switcher-change-accent)
    ("M-<f5>" . gnome-accent-theme-switcher-load-random-from-current-set))
   :config
+  ;; If you do not need to know which theme was loaded, then opt out.
+  (setq gnome-accent-theme-switcher-report-theme nil)
+
+  ;; Register the connection between Emacs and GNOME to pick up on the
+  ;; accent and dark style preferences.
   (gnome-accent-theme-switcher-mode 1))
 ```

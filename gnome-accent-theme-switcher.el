@@ -29,7 +29,7 @@
 ;; This is a small package that provides the minor mode
 ;; `gnome-accent-theme-switcher-mode'.  Once enabled, this mode
 ;; receives input from the GNOME desktop environment to update the
-;; Emacs theme based on the user's choice of accent color and
+;; Emacs theme based on the user's choice of accent color and/or
 ;; light/dark mode.  Those are settings provided by the GNOME desktop
 ;; environment.
 ;;
@@ -43,6 +43,10 @@
 ;; GNOME light/dark preference from inside Emacs.  While the command
 ;; `gnome-accent-theme-switcher-change-accent' prompts for an accent
 ;; color and changes it accordingly.
+;;
+;; The command `gnome-accent-theme-switcher-load-random-from-current-set'
+;; loads a theme from the set that matches the current accent colour and
+;; light/dark preference.
 
 ;;; Code:
 
