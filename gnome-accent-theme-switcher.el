@@ -152,19 +152,26 @@ Themes are defined in the user option `gnome-accent-theme-switcher-collection'."
     (gnome-accent-theme-switcher-gnome--get-accent-color-string)))
 
 (defun gnome-accent-theme-switcher--get-themes ()
-  "Return cons cell of ACCENT and THEMES."
+  "Return list of ACCENT, LIGHT-OR-DARK, and THEMES."
   (when-let* ((accent (gnome-accent-theme-switcher--get-accent-color))
               (subset (alist-get accent gnome-accent-theme-switcher-collection nil nil #'string=))
-              (light-or-dark (if (gnome-accent-theme-switcher--dark-p) :dark :light))
-              (themes (plist-get subset light-or-dark)))
-    (cons accent themes)))
+              ;; NOTE 2026-12-29: Maybe there is a function that
+              ;; changes :dark to 'dark, but this is okay for now.
+              (light-or-dark (if (gnome-accent-theme-switcher--dark-p)
+                                 (cons :dark 'dark)
+                               (cons :light 'light)))
+              (light-or-dark-keyword (car light-or-dark))
+              (themes (plist-get subset light-or-dark-keyword))
+              (light-or-dark-symbol (cdr light-or-dark)))
+    (list accent light-or-dark-symbol themes)))
 
-(defun gnome-accent-theme-switcher-load-random-theme (accent themes)
-  "Load a random theme from THEMES with ACCENT.
+(defun gnome-accent-theme-switcher-load-random-theme (accent light-or-dark themes)
+  "Load a random theme from THEMES with LIGHT-OR-DARK and ACCENT.
 Disable all other themes before loading the new one."
   (let* ((minus-current (seq-difference themes custom-enabled-themes))
          (theme (seq-random-elt minus-current)))
     (mapc #'disable-theme custom-enabled-themes)
+    (setq toolkit-theme light-or-dark)
     (load-theme theme :no-confirm)
     (when gnome-accent-theme-switcher-report-theme
       (message "From accent `%s' loaded `%s' among `%S'" accent theme themes))))
@@ -174,9 +181,10 @@ Disable all other themes before loading the new one."
   "Load a theme based on GNOME settings."
   (interactive)
   (when-let* ((found (gnome-accent-theme-switcher--get-themes))
-              (accent (car found))
-              (themes (cdr found)))
-    (gnome-accent-theme-switcher-load-random-theme accent themes)))
+              (accent (nth 0 found))
+              (light-or-dark (nth 1 found))
+              (themes (nth 2 found)))
+    (gnome-accent-theme-switcher-load-random-theme accent light-or-dark themes)))
 
 (defvar gnome-accent-theme-switcher--dbus-object nil
   "DBus object for GNOME accent color changes.")
