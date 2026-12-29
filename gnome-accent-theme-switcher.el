@@ -155,7 +155,7 @@ THEMES are one or more symbols of themes."
     (cons accent themes)))
 
 (defun gnome-accent-theme-switcher-load-random-theme (accent themes)
-  "Load a random theme from THEMES.
+  "Load a random theme from THEMES with ACCENT.
 Disable all other themes before loading the new one."
   (let* ((minus-current (seq-difference themes custom-enabled-themes))
          (theme (seq-random-elt minus-current)))
