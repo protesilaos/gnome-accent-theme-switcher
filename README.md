@@ -25,7 +25,6 @@ The command `gnome-accent-theme-switcher-load-random-from-current-set`
 loads a theme from the set that matches the current accent colour and
 light/dark preference.
 
-+ Package name (GNU ELPA): `gnome-accent-theme-switcher` (⚠️ Coming soon!!!)
 + Git repository: <https://github.com/protesilaos/gnome-accent-theme-switcher>
 + Backronyms for GNOME ACCENT THEME SWITCHER:
   - Gnome Nonetheless Only Manages Epiphenomena
