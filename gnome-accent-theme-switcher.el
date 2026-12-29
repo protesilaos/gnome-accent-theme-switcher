@@ -47,6 +47,13 @@
 ;; The command `gnome-accent-theme-switcher-load-random-from-current-set'
 ;; loads a theme from the set that matches the current accent colour and
 ;; light/dark preference.
+;;
+;; Backronyms for GNOME ACCENT THEME SWITCHER:
+;;
+;; - Gnome Nonetheless Only Manages Epiphenomena
+;; - Accent Choice Causally Effects Next Theme
+;; - Themes Help Emacs Meet Expectations
+;; - Switching Without Interruption Theme Colour Harmonies Embraces Randomness
 
 ;;; Code:
 
